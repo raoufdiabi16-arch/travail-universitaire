@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شروط رفع الدعوى القضائية | كلية الحقوق</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== VARIABLES ===== */
+:root {
+  --navy:      #1e3a8a;
+  --blue:      #1d4ed8;
+  --blue-mid:  #2563eb;
+  --blue-light:#60a5fa;
+  --gold:      #0891b2;
+  --gold-light:#06b6d4;
+  --white:     #ffffff;
+  --bg:        #f7f9fc;
+  --bg2:       #eef2f9;
+  --border:    #d0daea;
+  --text:      #1a2540;
+  --text-muted:#5a6a85;
+  --red:       #c0392b;
+  --green:     #1a6b3c;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--white);
+  color: var(--text);
+  direction: rtl;
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+
+.nav-menu-btn {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--navy);
+  margin-right: auto;
+}
+#mobile-menu {
+  display: none;
+  position: fixed;
+  top: 60px;
+  right: 0; left: 0;
+  background: var(--white);
+  border-bottom: 2px solid var(--navy);
+  box-shadow: 0 4px 20px rgba(15,45,94,0.12);
+  z-index: 99;
+  padding: 1rem 1.5rem;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+#mobile-menu.open { display: flex; }
+#mobile-menu a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--bg2);
+  display: block;
+}
+@media(max-width:680px){
+  .nav-menu-btn { display: block; }
+}
+
+/* ===== DESIGNER BARS ===== */
+.top-designer-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 201;
+  background: var(--navy);
+  color: rgba(255,255,255,0.75);
+  text-align: center;
+  font-size: 0.72rem;
+  padding: 0.35rem 1rem;
+  letter-spacing: 0.05em;
+}
+.top-designer-bar strong { color: #22d3ee; }
+
+/* ===== GATE ===== */
+#gate {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  padding-top: 0;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  transition: opacity 0.6s, visibility 0.6s;
+}
+#gate.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.gate-card {
+  width: min(520px, 100%);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 4px 40px rgba(15,45,94,0.12);
+  overflow: hidden;
+}
+.gate-top {
+  background: var(--navy);
+  padding: 1.8rem 2rem 1.5rem;
+  text-align: center;
+  border-bottom: 4px solid var(--gold-light);
+}
+.gate-label {
+  display: inline-block;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.8);
+  font-size: 0.65rem;
+  padding: 0.2rem 0.8rem;
+  border-radius: 20px;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.8rem;
+}
+.gate-title {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 0.3rem;
+}
+.gate-sub { font-size: 0.78rem; color: rgba(255,255,255,0.55); }
+
+.gate-body { padding: 1.8rem 2rem; }
+
+.q-badge {
+  display: inline-block;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--blue-mid);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.2rem 0.7rem;
+  border-radius: 20px;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+.q-counter { font-size: 0.7rem; color: var(--text-muted); margin-bottom: 0.4rem; }
+.q-text {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 1.2rem;
+  min-height: 2.8rem;
+  line-height: 1.55;
+  transition: opacity 0.2s;
+}
+.q-text.fade { opacity: 0; }
+
+.opts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+@media(max-width:400px){ .opts-grid { grid-template-columns: 1fr; } }
+
+.opt {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  color: var(--text);
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.17s;
+  text-align: center;
+}
+.opt:hover:not(:disabled) {
+  border-color: var(--blue-mid);
+  background: var(--bg2);
+  color: var(--blue);
+}
+.opt.wrong {
+  background: #fef0ef;
+  border-color: var(--red);
+  color: var(--red);
+  animation: shake 0.35s;
+}
+.opt.correct {
+  background: #edfaf3;
+  border-color: var(--green);
+  color: var(--green);
+}
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+
+.err-msg {
+  background: #fef0ef;
+  border: 1px solid #f5c6c2;
+  border-radius: 7px;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.78rem;
+  color: var(--red);
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  transition: opacity 0.2s;
+}
+.err-msg.hide { opacity: 0; pointer-events: none; }
+
+.prog-track {
+  height: 5px;
+  background: var(--bg2);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+.prog-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--blue-light));
+  border-radius: 3px;
+  transition: width 0.4s;
+  width: 0%;
+}
+
+.gate-foot {
+  text-align: center;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  padding: 0.8rem 1rem 1rem;
+  border-top: 1px solid var(--bg2);
+}
+.gate-foot strong { color: var(--blue-mid); }
+
+/* ===== NAV ===== */
+#site { opacity: 0; transition: opacity 0.7s; }
+#site.show { padding-top: 0; }
+.site-spacer { height: 90px; }
+#site.show { opacity: 1; }
+
+nav {
+  position: fixed;
+  top: 28px;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: var(--white);
+  border-bottom: 3px solid var(--navy);
+  box-shadow: 0 2px 12px rgba(15,45,94,0.08);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 1rem;
+}
+.nav-brand { display: flex; align-items: center; gap: 0.7rem; flex-shrink: 0; }
+.nav-seal {
+  width: 38px; height: 38px;
+  background: var(--navy);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-family: 'Amiri', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.nb-title { font-size: 0.9rem; font-weight: 900; color: var(--navy); line-height: 1.2; }
+.nb-sub { font-size: 0.62rem; color: var(--text-muted); }
+.nav-links { display: flex; gap: 0.2rem; list-style: none; }
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.38rem 0.75rem;
+  border-radius: 6px;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.nav-links a:hover, .nav-links a.active { background: var(--bg2); color: var(--navy); }
+
+/* ===== HERO ===== */
+.hero {
+  background: linear-gradient(140deg, var(--navy) 0%, #1a3f7a 55%, var(--blue-mid) 100%);
+  padding: 4.5rem 2rem 3.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero-inner { max-width: 920px; margin: 0 auto; position: relative; z-index: 1; }
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+.hero-pill {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.75);
+  font-size: 0.68rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 20px;
+  font-weight: 600;
+}
+.hero-pill.gold { background: rgba(6,182,212,0.2); border-color: var(--gold-light); color: #a5f3fc; }
+
+.hero-h1 {
+  font-size: clamp(1.9rem, 4.5vw, 3rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+}
+.hero-h1 span { color: #22d3ee; }
+.hero-accent { width: 55px; height: 4px; background: #22d3ee; border-radius: 2px; margin: 1rem 0; }
+
+/* ISHKALIYA BOX */
+.ishkaliya-box {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-right: 4px solid #22d3ee;
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin: 1.5rem 0;
+  max-width: 680px;
+}
+.ishkaliya-label { font-size: 0.65rem; color: #22d3ee; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 0.3rem; }
+.ishkaliya-text {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.9);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.hero-desc {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.6);
+  font-weight: 300;
+  max-width: 560px;
+  line-height: 1.9;
+  margin-bottom: 1.8rem;
+}
+.hero-btns { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.btn-gold {
+  background: #22d3ee;
+  color: var(--navy);
+  padding: 0.7rem 1.6rem;
+  border-radius: 7px;
+  font-weight: 800;
+  font-size: 0.82rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.btn-gold:hover { background: #0ea5e9; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(6,182,212,0.4); }
+.btn-outline {
+  background: transparent;
+  color: rgba(255,255,255,0.8);
+  padding: 0.7rem 1.6rem;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.3);
+  transition: all 0.18s;
+}
+.btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+
+/* ===== PAGE LAYOUT ===== */
+.wrapper { max-width: 960px; margin: 0 auto; padding: 0 2rem; }
+
+section { padding: 3rem 0; }
+section + section { border-top: 1px solid var(--border); }
+
+.sec-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--blue-mid);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.2rem 0.75rem;
+  border-radius: 20px;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.6rem;
+}
+.sec-title {
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+  line-height: 1.3;
+}
+.sec-desc {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: 620px;
+  margin-bottom: 1.8rem;
+}
+
+/* ===== INTRO CARDS ===== */
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media(max-width:580px){ .intro-grid { grid-template-columns: 1fr; } }
+.icard {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--blue-mid);
+  border-radius: 10px;
+  padding: 1.4rem;
+  transition: all 0.2s;
+}
+.icard:hover { box-shadow: 0 6px 22px rgba(15,45,94,0.09); transform: translateY(-2px); }
+.icard-num {
+  display: inline-block;
+  background: var(--bg2);
+  color: var(--blue-mid);
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+  margin-bottom: 0.7rem;
+}
+.icard-title { font-size: 0.95rem; font-weight: 800; color: var(--navy); margin-bottom: 0.5rem; }
+.icard-body { font-size: 0.82rem; color: var(--text-muted); line-height: 1.85; font-weight: 300; }
+
+/* ===== PLAN SECTION ===== */
+.plan-section { background: var(--bg); padding: 3rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media(max-width:580px){ .plan-grid { grid-template-columns: 1fr; } }
+.pcard {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.4rem;
+  border-right: 5px solid var(--blue-mid);
+  transition: all 0.2s;
+}
+.pcard:hover { box-shadow: 0 5px 20px rgba(15,45,94,0.08); }
+.pcard.gold-border { border-right-color: var(--gold-light); }
+.plan-tag {
+  display: inline-block;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.62rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.05em;
+}
+.pcard.gold-border .plan-tag { background: var(--gold); }
+.pcard-title { font-size: 0.95rem; font-weight: 800; color: var(--navy); margin-bottom: 0.5rem; line-height: 1.4; }
+.pcard-body { font-size: 0.82rem; color: var(--text-muted); line-height: 1.85; font-weight: 300; margin-bottom: 0.8rem; }
+.pcard-items { display: flex; flex-direction: column; gap: 0.35rem; border-top: 1px solid var(--bg2); padding-top: 0.8rem; }
+.pitem {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  flex-direction: row-reverse;
+}
+.pitem::before { content: '-'; color: var(--blue-light); flex-shrink: 0; font-weight: 900; }
+
+/* ===== ACCORDION ===== */
+.chapter-header {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 9px;
+  padding: 0.85rem 1.4rem;
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.chapter-num {
+  background: rgba(255,255,255,0.15);
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+.acc { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.2rem; }
+.acc-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.acc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.3rem;
+  cursor: pointer;
+  gap: 1rem;
+  user-select: none;
+  transition: background 0.15s;
+}
+.acc-head:hover { background: var(--bg); }
+.acc-head-r { display: flex; align-items: center; gap: 0.9rem; }
+.acc-icon {
+  width: 38px; height: 38px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: var(--navy);
+  flex-shrink: 0;
+  font-family: 'Amiri', serif;
+}
+.acc-titles { }
+.acc-title { font-size: 0.93rem; font-weight: 800; color: var(--navy); }
+.acc-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.1rem; }
+.acc-toggle {
+  width: 26px; height: 26px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+.acc-item.open .acc-toggle { transform: rotate(180deg); }
+.acc-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.acc-item.open .acc-body { max-height: 900px; }
+.acc-inner {
+  padding: 0 1.3rem 1.4rem;
+  border-top: 1px solid var(--bg2);
+  padding-top: 1.1rem;
+}
+
+/* DEFINITION BOX */
+.def-box {
+  background: var(--bg2);
+  border-right: 4px solid var(--blue-mid);
+  border-radius: 6px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1rem;
+}
+.def-label { font-size: 0.62rem; color: var(--blue-mid); font-weight: 800; letter-spacing: 0.08em; margin-bottom: 0.3rem; }
+.def-text { font-size: 0.85rem; color: var(--text); line-height: 1.8; font-weight: 400; }
+
+/* ANALYSIS BOX */
+.analysis-box {
+  background: #f0fdff;
+  border: 1px solid #a5f3fc;
+  border-right: 4px solid var(--gold-light);
+  border-radius: 6px;
+  padding: 0.9rem 1.1rem;
+  margin: 1rem 0;
+}
+.analysis-label { font-size: 0.62rem; color: var(--gold); font-weight: 800; letter-spacing: 0.08em; margin-bottom: 0.3rem; }
+.analysis-text { font-size: 0.84rem; color: #0c4a6e; line-height: 1.85; font-weight: 400; }
+
+/* DEBATE BOX */
+.debate-box {
+  background: #f0fdff;
+  border: 1px solid #a5f3fc;
+  border-right: 4px solid #0891b2;
+  border-radius: 6px;
+  padding: 0.9rem 1.1rem;
+  margin: 1rem 0;
+}
+.debate-label { font-size: 0.62rem; color: #0891b2; font-weight: 800; letter-spacing: 0.08em; margin-bottom: 0.3rem; }
+.debate-text { font-size: 0.84rem; color: #0c4a6e; line-height: 1.85; }
+
+/* SUB POINTS */
+.sub-pts { display: flex; flex-direction: column; gap: 0.45rem; margin: 0.8rem 0; }
+.sub-pt {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  flex-direction: row-reverse;
+  font-size: 0.83rem;
+  padding: 0.55rem 0.9rem;
+  background: var(--bg);
+  border-radius: 6px;
+  color: var(--text);
+  line-height: 1.7;
+}
+.sub-pt::before { content: '-'; color: var(--blue-mid); font-weight: 900; flex-shrink: 0; margin-top: 0.1rem; }
+.sub-pt strong { color: var(--navy); font-weight: 700; }
+
+/* EFFECT BADGE */
+.effect-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.8rem; }
+.effect-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+}
+.badge-red { background: #fef0ef; color: var(--red); border: 1px solid #f5c6c2; }
+.badge-blue { background: var(--bg2); color: var(--blue-mid); border: 1px solid var(--border); }
+.badge-purple { background: #f0fdff; color: #0891b2; border: 1px solid #a5f3fc; }
+
+/* ===== DIAGRAM ===== */
+.diagram-wrap {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.5rem 1.5rem;
+}
+.diagram-title { text-align: center; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.12em; margin-bottom: 2rem; font-weight: 700; text-transform: uppercase; }
+.tree { display: flex; flex-direction: column; align-items: center; }
+.tree-root { background: var(--navy); color: #fff; padding: 0.85rem 2.5rem; border-radius: 8px; font-weight: 800; font-size: 0.95rem; }
+.tree-v { width: 2px; height: 26px; background: var(--border); }
+.tree-h-row { display: flex; gap: 2.5rem; position: relative; align-items: flex-start; }
+.tree-h-row::before { content:''; position:absolute; top:0; right:25%; left:25%; height:2px; background:var(--border); }
+.tree-branch { display:flex; flex-direction:column; align-items:center; }
+.tree-branch::before { content:''; width:2px; height:20px; background:var(--border); }
+.tree-node { padding:0.65rem 1.3rem; border-radius:7px; font-weight:700; font-size:0.82rem; text-align:center; min-width:180px; }
+.node-blue { background:var(--blue-mid); color:#fff; }
+.node-light { background:var(--blue-light); color:#fff; }
+.tree-leaves { width:100%; display:flex; flex-direction:column; align-items:center; }
+.tree-leaf { width:100%; display:flex; flex-direction:column; align-items:center; }
+.tree-leaf::before { content:''; width:2px; height:14px; background:var(--border); }
+.leaf-box { background:var(--white); border:1px solid var(--border); color:var(--text); padding:0.45rem 0.7rem; border-radius:6px; font-size:0.76rem; font-weight:600; text-align:center; width:100%; }
+
+/* ===== ISHKALIYA ANSWER ===== */
+.answer-section { background: var(--bg2); padding: 3rem 0; border-top: 1px solid var(--border); }
+.answer-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.answer-head {
+  background: var(--navy);
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.answer-head-icon { font-size: 1.2rem; color: #22d3ee; }
+.answer-head-text { font-size: 0.9rem; font-weight: 800; color: #fff; }
+.answer-head-sub { font-size: 0.72rem; color: rgba(255,255,255,0.55); margin-top: 0.1rem; }
+.answer-body { padding: 1.5rem; }
+.answer-para { font-size: 0.86rem; color: var(--text); line-height: 2; margin-bottom: 1rem; }
+.answer-para strong { color: var(--navy); font-weight: 700; }
+.answer-conclusion {
+  background: #f0fdff;
+  border: 1px solid #a5f3fc;
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  font-size: 0.85rem;
+  color: #0c4a6e;
+  line-height: 1.85;
+  font-weight: 500;
+}
+
+/* ===== SOURCES ===== */
+.src-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1rem; }
+@media(max-width:580px){ .src-grid { grid-template-columns: 1fr; } }
+.src-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 0.6rem;
+  flex-direction: row-reverse;
+  line-height: 1.6;
+}
+.src-n { color: var(--blue-mid); font-weight: 800; flex-shrink: 0; font-family:'Amiri',serif; font-size: 1rem; }
+
+/* ===== TEAM ===== */
+.team-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0.9rem; margin-top: 1.2rem; }
+@media(max-width:680px){ .team-grid { grid-template-columns: 1fr 1fr; } }
+.tcard {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--blue-mid);
+  border-radius: 10px;
+  padding: 1.3rem 0.9rem;
+  text-align: center;
+  transition: all 0.2s;
+}
+.tcard:hover { box-shadow: 0 6px 20px rgba(15,45,94,0.09); transform: translateY(-3px); }
+.tcard.main { border-top-color: var(--gold-light); }
+.tavatar {
+  width: 50px; height: 50px;
+  background: var(--navy);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 900;
+  margin: 0 auto 0.7rem;
+  font-family: 'Amiri', serif;
+}
+.tcard.main .tavatar { background: linear-gradient(135deg, var(--gold), #c49a22); }
+.tname { font-size: 0.82rem; font-weight: 800; color: var(--navy); margin-bottom: 0.2rem; }
+.trole { font-size: 0.67rem; color: var(--text-muted); }
+.designer-pill {
+  display: inline-block;
+  background: #f0fdff;
+  color: #0369a1;
+  border: 1px solid #a5f3fc;
+  font-size: 0.72rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: 10px;
+  margin-top: 0.35rem;
+  font-weight: 700;
+}
+
+/* ===== FOOTER ===== */
+footer { background: var(--navy); color: rgba(255,255,255,0.65); }
+.footer-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2rem;
+  padding: 2.5rem 2rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+@media(max-width:600px){ .footer-main { grid-template-columns: 1fr; } }
+.footer-logo { font-size: 1.2rem; font-weight: 900; color: #fff; font-family:'Amiri',serif; margin-bottom: 0.5rem; }
+.footer-desc { font-size: 0.75rem; line-height: 1.8; color: rgba(255,255,255,0.45); font-weight: 300; }
+.footer-col-h { font-size: 0.65rem; font-weight: 800; color: #22d3ee; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.7rem; }
+.footer-links { display: flex; flex-direction: column; gap: 0.35rem; }
+.footer-links a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.76rem; transition: color 0.15s; }
+.footer-links a:hover { color: #fff; }
+.footer-bottom {
+  background: rgba(0,0,0,0.2);
+  text-align: center;
+  padding: 0.85rem 2rem;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.35);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+.footer-bottom strong { color: #22d3ee; }
+
+@media(max-width:680px){
+  nav { padding: 0 1rem; }
+  .nav-links { display: none; }
+  .hero { padding: 3rem 1.2rem 2.5rem; }
+  section { padding: 2rem 0; }
+  .wrapper { padding: 0 1.2rem; }
+  .hero-h1 { font-size: 1.7rem; }
+  .sec-title { font-size: 1.3rem; }
+      .acc-title { font-size: 0.85rem; }
+  .acc-sub { font-size: 0.68rem; }
+  .footer-main { padding: 1.8rem 1.2rem; }
+  .footer-bottom { padding: 0.7rem 1.2rem; font-size: 0.65rem; }
+  .gate-card { margin: 0.5rem; }
+  .gate-top { padding: 1.4rem 1.4rem 1.2rem; }
+  .gate-body { padding: 1.3rem 1.4rem; }
+  .ishkaliya-box { margin: 1rem 0; padding: 0.9rem 1rem; }
+  .chapter-header { font-size: 0.82rem; padding: 0.75rem 1rem; }
+  .plan-section { padding: 2rem 0; }
+  .answer-body { padding: 1.1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP DESIGNER BAR -->
+<div class="top-designer-bar">
+  تصميم وتطوير: <strong>Diabi Raouf</strong> &nbsp;|&nbsp; كلية الحقوق &nbsp;|&nbsp; الجزائر &nbsp;|&nbsp; 2026
+</div>
+
+<!-- ============ GATE ============ -->
+<div id="gate">
+  <div class="gate-card">
+    <div class="gate-top">
+      <div class="gate-label">كلية الحقوق &nbsp;|&nbsp; الجزائر</div>
+      <div class="gate-title">بوابة الدخول للبحث القانوني</div>
+      <div class="gate-sub">أجب عن سؤال صحيح واحد للوصول الى المحتوى</div>
+    </div>
+    <div class="gate-body">
+      <div class="q-badge" id="q-badge">سؤال حول البحث</div>
+      <div class="q-counter" id="q-counter">السؤال 1</div>
+      <div class="q-text" id="q-text">ما هو المبدأ الفقهي المرتبط بشرط المصلحة في الدعوى القضائية؟</div>
+      <div class="opts-grid" id="opts-grid"></div>
+      <div class="err-msg hide" id="err-msg">!</div>
+      <div class="prog-track"><div class="prog-bar" id="prog-bar"></div></div>
+    </div>
+    <div class="gate-foot">تصميم: <strong>Diabi Raouf</strong> &nbsp;|&nbsp; كلية الحقوق &nbsp;|&nbsp; 2025</div>
+  </div>
+</div>
+
+<!-- ============ SITE ============ -->
+<div id="site">
+
+  <nav>
+    <div class="nav-brand">
+      <div class="nav-seal">Q</div>
+      <div>
+        <div class="nb-title">البحث القانوني</div>
+        <div class="nb-sub">كلية الحقوق &mdash; الجزائر</div>
+      </div>
+    </div>
+    <button class="nav-menu-btn" onclick="document.getElementById('mobile-menu').classList.toggle('open')" aria-label="القائمة">≡</button>
+    <ul class="nav-links">
+      <li><a href="#intro">مقدمة</a></li>
+      <li><a href="#plan">خطة البحث</a></li>
+      <li><a href="#mbhath1">المبحث الاول</a></li>
+      <li><a href="#mbhath2">المبحث الثاني</a></li>
+      <li><a href="#answer">الإشكالية</a></li>
+      <li><a href="#team">الفريق</a></li>
+    </ul>
+  </nav>
+  <div class="site-spacer"></div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <canvas id="hero-canvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.55;"></canvas>
+    <div class="hero-inner" style="position:relative;z-index:1;">
+      <div class="hero-meta">
+        <span class="hero-pill">عمل مجموعي &mdash; 2025/2026</span>
+        <span class="hero-pill">تنظيم قضائي</span>
+        <span class="hero-pill gold">كلية الحقوق &mdash; الجزائر</span>
+      </div>
+      <h1 class="hero-h1">شروط رفع الدعوى القضائية <span>وقبولها</span></h1>
+      <div class="hero-accent"></div>
+
+      <div class="ishkaliya-box">
+        <div class="ishkaliya-label">الإشكالية المركزية للبحث</div>
+        <div class="ishkaliya-text">
+          هل تشكّل شروط قبول الدعوى ضمانة لحسن سير العدالة، ام انها قيد يُضيِّق حق التقاضي المكفول دستورياً؟
+        </div>
+      </div>
+
+      <p class="hero-desc">
+        دراسة تحليلية نقدية في الشروط العامة المشتركة والشروط الخاصة لقبول الدعوى، تتجاوز الوصف نحو التحليل الفقهي والجدل النظري.
+      </p>
+      <div class="hero-btns">
+        <a href="#plan" class="btn-gold">خطة البحث</a>
+        <a href="#mbhath1" class="btn-outline">قراءة البحث</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section id="intro">
+    <div class="wrapper">
+      <div class="sec-label">مقدمة البحث</div>
+      <h2 class="sec-title">لمإذا هذا الموضوع؟</h2>
+      <p class="sec-desc">تأطير الإشكالية وبيان أهمية الموضوع ومنهج معالجته.</p>
+      <div class="intro-grid">
+        <div class="icard">
+          <div class="icard-num">01</div>
+          <div class="icard-title">الحق وحده لا يكفي</div>
+          <div class="icard-body">لا يكفي وجود الحق لضمان الحماية القضائية. يستلزم اللجوء الى القضاء استيفاء جملة من الشروط الشكلية والموضوعية. غيابها يجعل الدعوى مرفوضة قبل النظر في موضوعها.</div>
+        </div>
+        <div class="icard">
+          <div class="icard-num">02</div>
+          <div class="icard-title">التوازن الدقيق</div>
+          <div class="icard-body">وُضعت هذه الشروط لتحقيق توازن دقيق: صون حق التقاضي المكفول دستورياً من جهة، وحماية الجهاز القضائي من الدعاوى الكيدية والعبثية من جهة ثانية.</div>
+        </div>
+        <div class="icard">
+          <div class="icard-num">03</div>
+          <div class="icard-title">الشروط العامة</div>
+          <div class="icard-body">تسري على جميع الدعاوى بصرف النظر عن طبيعتها: الأهلية الإجرائية، الصفة في الدعوى، والمصلحة القانونية. تخلف احدها يُفضي حتماً الى عدم قبول الدعوى شكلاً.</div>
+        </div>
+        <div class="icard">
+          <div class="icard-num">04</div>
+          <div class="icard-title">الشروط الخاصة</div>
+          <div class="icard-body">تقتصر على أنواع بعينها من الدعاوى: الإجراءات السابقة للرفع، مواعيد التقادم، والشروط النوعية للدعاوى العقارية والتجارية وقضايا الاسرة.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <div class="plan-section" id="plan">
+    <div class="wrapper">
+      <div class="sec-label">خطة البحث</div>
+      <h2 class="sec-title">هيكل البحث العلمي</h2>
+      <p class="sec-desc">البحث مقسم الى مقدمة، مبحثين رئيسيين، وخاتمة تُجيب عن الإشكالية المطروحة.</p>
+      <div class="plan-grid">
+        <div class="pcard">
+          <div class="plan-tag">مقدمة</div>
+          <div class="pcard-title">تأطير الإشكالية وطرح التساؤل المحوري</div>
+          <div class="pcard-body">تعريف الدعوى القضائية، بيان أهمية شروطها، وطرح الإشكالية: ضمانة ام قيد؟</div>
+          <div class="pcard-items">
+            <div class="pitem">تعريف الدعوى القضائية وأهميتها</div>
+            <div class="pitem">الإشكالية المركزية للبحث</div>
+            <div class="pitem">منهج المعالجة</div>
+          </div>
+        </div>
+        <div class="pcard">
+          <div class="plan-tag">المبحث الاول</div>
+          <div class="pcard-title">الشروط العامة المشتركة لقبول الدعوى</div>
+          <div class="pcard-body">الشروط الواجبة في جميع الدعاوى مع التحليل الفقهي والجدل النظري لكل شرط.</div>
+          <div class="pcard-items">
+            <div class="pitem">المطلب 1: الأهلية الإجرائية</div>
+            <div class="pitem">المطلب 2: الصفة في الدعوى</div>
+            <div class="pitem">المطلب 3: المصلحة وانواعها وحدودها</div>
+          </div>
+        </div>
+        <div class="pcard gold-border">
+          <div class="plan-tag">المبحث الثاني</div>
+          <div class="pcard-title">الشروط الخاصة بأنواع الدعاوى</div>
+          <div class="pcard-body">شروط تقتصر على طوائف بعينها مع بيان حدودها وأثر تخلفها.</div>
+          <div class="pcard-items">
+            <div class="pitem">المطلب 1: الإجراءات السابقة للرفع</div>
+            <div class="pitem">المطلب 2: مواعيد التقادم والآجال الإجرائية</div>
+            <div class="pitem">المطلب 3: الشروط النوعية الخاصة</div>
+          </div>
+        </div>
+        <div class="pcard">
+          <div class="plan-tag">خاتمة</div>
+          <div class="pcard-title">الاجابة عن الإشكالية وآفاق التطوير</div>
+          <div class="pcard-body">تلخيص التوازن بين الحماية ومنع التعسف، وفتح افق لمستقبل التقاضي.</div>
+          <div class="pcard-items">
+            <div class="pitem">الاجابة عن الإشكالية المركزية</div>
+            <div class="pitem">التوصيات والآفاق التشريعية</div>
+            <div class="pitem">قائمة المراجع</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MBHATH 1 -->
+  <section id="mbhath1">
+    <div class="wrapper">
+      <div class="sec-label">المبحث الاول</div>
+      <h2 class="sec-title">الشروط العامة المشتركة</h2>
+      <p class="sec-desc">تُطبَّق هذه الشروط على جميع الدعاوى. غياب أي منها يُفضي الى عدم القبول الشكلي. نتناول كل شرط بالتعريف والتحليل والجدل الفقهي.</p>
+
+      <div class="chapter-header">
+        <div class="chapter-num">1</div>
+        المبحث الاول: الشروط العامة المشتركة لقبول الدعوى القضائية
+      </div>
+
+      <div class="acc">
+
+        <!-- AHLIYA -->
+        <div class="acc-item">
+          <div class="acc-head" onclick="tog(this)">
+            <div class="acc-head-r">
+              <div class="acc-icon">1</div>
+              <div class="acc-titles">
+                <div class="acc-title">المطلب الاول: الأهلية الإجرائية</div>
+                <div class="acc-sub">أهلية التقاضي &mdash; أهلية الخصومة</div>
+              </div>
+            </div>
+            <div class="acc-toggle">v</div>
+          </div>
+          <div class="acc-body">
+            <div class="acc-inner">
+
+              <div class="def-box">
+                <div class="def-label">التعريف</div>
+                <div class="def-text">الأهلية الإجرائية هي الصلاحية القانونية للشخص لأن يكون طرفاً في خصومة قضائية او لمباشرة إجراءاتها بنفسه. وتنقسم الى نوعين متلازمين: أهلية التقاضي وأهلية الخصومة.</div>
+              </div>
+
+              <div class="sub-pts">
+                <div class="sub-pt"><strong>أهلية التقاضي:</strong> مرتبطة بالأهلية المدنية العامة. كل شخص طبيعي بالغ عاقل غير محجور عليه يملكها. اما ناقصو الأهلية (القاصر، المحجور عليه) فيتقاضون بواسطة وليّهم او وصيّهم او مقدَّمهم.</div>
+                <div class="sub-pt"><strong>أهلية الخصومة (التمثيل الإجرائي):</strong> القدرة الفعلية على مباشرة إجراءات التقاضي. تمتلكها الاشخاص الاعتبارية (شركات، مؤسسات) متى تصرفت بواسطة ممثليها القانونيين.</div>
+              </div>
+
+              <div class="analysis-box">
+                <div class="analysis-label">التحليل النقدي &mdash; لمإذا وُضع هذا الشرط؟</div>
+                <div class="analysis-text">
+                  وُضع شرط الأهلية لحماية الأطراف انفسهم: فمن لا يدرك أبعاد الخصومة القانونية لا ينبغي ان يتحمل وحده عبء تبعاتها. غير ان هذا الشرط يطرح تساؤلاً جوهرياً: هل هو شرط <strong>قبول الدعوى</strong> ام شرط <strong>صحة الإجراء</strong>؟
+                  <br/><br/>
+                  الفقه الإجرائي منقسم: فريق يرى ان انعدام الأهلية يُفضي الى عدم قبول الدعوى ابتداء، وفريق آخر يذهب الى ان النقص قابل للتصحيح أثناء سير الخصومة متى تدارك صاحب الشأن الامر. هذا الجدل له اثر عملي مباشر: هل يُوقف الإجراء ام يُبطله؟
+                </div>
+              </div>
+
+              <div class="debate-box">
+                <div class="debate-label">الجدل الفقهي &mdash; موقفنا التحليلي</div>
+                <div class="debate-text">هل انعدام الأهلية يؤدي الى <strong>عدم القبول</strong> أم الى <strong>البطلان</strong>؟ وهل يمكن تصحيح هذا العيب أثناء الخصومة؟ يرى جانب من الفقه أن الأهلية شرط صحة لا قبول، مما يعني إمكانية التصحيح بحضور الممثل القانوني لاحقاً.<br/><br/><strong>نُرجّح الاتجاه القائل بأن انعدام الأهلية يُفضي الى عدم القبول لا البطلان</strong>، والعلة أن المشرع رتّب على تخلف الأهلية جزاءً إجرائياً صريحاً يحول دون قبول الدعوى ابتداءً. غير أن ما أصابه النقص في التمثيل &mdash; لا في الأهلية ذاتها &mdash; يبقى قابلاً للتصحيح. هذا التمييز الدقيق بين الأهلية والتمثيل هو ما يجعل الموقف التحليلي ناضجاً.</div>
+              </div>
+
+              <div class="effect-row">
+                <span class="effect-badge badge-red">الجزاء: عدم القبول شكلاً</span>
+                <span class="effect-badge badge-blue">يُثار من تلقاء المحكمة</span>
+                <span class="effect-badge badge-purple">قابل للتصحيح عند بعض الفقهاء</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIFA -->
+        <div class="acc-item">
+          <div class="acc-head" onclick="tog(this)">
+            <div class="acc-head-r">
+              <div class="acc-icon">2</div>
+              <div class="acc-titles">
+                <div class="acc-title">المطلب الثاني: الصفة في الدعوى</div>
+                <div class="acc-sub">الارتباط المباشر بالحق المدّعى به</div>
+              </div>
+            </div>
+            <div class="acc-toggle">v</div>
+          </div>
+          <div class="acc-body">
+            <div class="acc-inner">
+
+              <div class="def-box">
+                <div class="def-label">التعريف</div>
+                <div class="def-text">الصفة هي ارتباط الشخص الرافع للدعوى او المرفوعة ضده بالحق المدّعى به ارتباطاً مباشراً وحقيقياً. المدعي يجب ان يكون هو صاحب الحق، والمدعى عليه هو الملتزم فعلاً.</div>
+              </div>
+
+              <div class="sub-pts">
+                <div class="sub-pt"><strong>الصفة الشخصية:</strong> الشخص يُقيم الدعوى باسمه وعن حق خاص به مباشرة. الأصل العام.</div>
+                <div class="sub-pt"><strong>الصفة النيابية:</strong> الشخص يُمثّل غيره بموجب تفويض قانوني (وليّ، وصيّ) او اتفاقي (محامٍ).</div>
+                <div class="sub-pt"><strong>الصفة الاستثنائية:</strong> حالات يُخوّل فيها القانون صراحةً شخصاً الدفاع عن حق لا يعود اليه مباشرة، كدعاوى النقابات والجمعيات المهنية.</div>
+              </div>
+
+              <div class="analysis-box">
+                <div class="analysis-label">التحليل النقدي &mdash; ما الذي يحدث لو الغينا هذا الشرط؟</div>
+                <div class="analysis-text">
+                  لو فُتح باب التقاضي دون اشتراط الصفة، لأصبح من حق أي شخص المطالبة بحقوق الاخرين، مما يعني <strong>فوضى قضائية حقيقية</strong> وضياع ارادة أصحاب الحقوق الفعليين. الصفة اذن ليست مجرد شرط شكلي؛ هي ضمانة لسيادة ارادة صاحب الحق في التصرف في دعواه.
+                  <br/><br/>
+                  بيد ان الصفة قد تتحول في بعض الحالات الى <strong>اداة لعرقلة العدالة</strong>: حين يُرفع الدفع بانعدام الصفة بنية التعطيل لا الدفاع المشروع. من هنا جاء توجه بعض الانظمة نحو توسيع دائرة الصفة في بعض المجالات كحماية البيئة والمستهلك.
+                </div>
+              </div>
+
+              <div class="debate-box">
+                <div class="debate-label">الجدل الفقهي</div>
+                <div class="debate-text">هل انعدام الصفة يُفضي الى <strong>عدم القبول</strong> ام الى <strong>رفض الدعوى في الموضوع</strong>؟ الفقه الجزائري يميل الى الاول، غير ان بعض الأحكام القضائية المقارنة تعامل مع المسألة باعتبارها دفعاً موضوعياً لا شكلياً. كما يُثار تساؤل: هل يجوز التمسك بانعدام الصفة في أي مرحلة؟</div>
+              </div>
+
+              <div class="effect-row">
+                <span class="effect-badge badge-red">الجزاء: عدم القبول شكلاً</span>
+                <span class="effect-badge badge-blue">من النظام العام</span>
+                <span class="effect-badge badge-purple">يُثار في أي مرحلة</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MASLA7A -->
+        <div class="acc-item">
+          <div class="acc-head" onclick="tog(this)">
+            <div class="acc-head-r">
+              <div class="acc-icon">3</div>
+              <div class="acc-titles">
+                <div class="acc-title">المطلب الثالث: المصلحة في الدعوى</div>
+                <div class="acc-sub">لا دعوى بلا مصلحة</div>
+              </div>
+            </div>
+            <div class="acc-toggle">v</div>
+          </div>
+          <div class="acc-body">
+            <div class="acc-inner">
+
+              <div class="def-box">
+                <div class="def-label">التعريف والمبدأ</div>
+                <div class="def-text">المصلحة هي الفائدة العملية التي يجنيها المدعي من وراء اللجوء الى القضاء. المبدأ الفقهي الراسخ: <strong>"لا دعوى بلا مصلحة"</strong>. لا تُقبل الدعوى إذا كانت المصلحة مجردة او افتراضية لا اساس لها من الواقع.</div>
+              </div>
+
+              <div class="sub-pts">
+                <div class="sub-pt"><strong>شروط المصلحة &mdash; قائمة او محتملة:</strong> موجودة حال رفع الدعوى. بعض التشريعات تُجيز الدعوى الوقائية متى كان الضرر محتملاً وجدياً.</div>
+                <div class="sub-pt"><strong>شخصية:</strong> تعود الى المدعي مباشرة. لا يُقبل الادعاء دفاعاً عن مصلحة الغير الا استثناءً بنص قانوني.</div>
+                <div class="sub-pt"><strong>مشروعة:</strong> مستندة الى حق يحميه القانون. الدعوى المبنية على حالة غير مشروعة مرفوضة.</div>
+              </div>
+
+              <div class="sub-pts">
+                <div class="sub-pt"><strong>المصلحة المادية:</strong> استرداد مال، مطالبة بتعويض اقتصادي.</div>
+                <div class="sub-pt"><strong>المصلحة المعنوية:</strong> حماية الشرف والاعتبار والكرامة. استقر القضاء على الاعتداد بها.</div>
+                <div class="sub-pt"><strong>المصلحة الاحتياطية/الوقائية:</strong> عند تهديد الحق بخطر وشيك قبل وقوع الضرر الفعلي.</div>
+              </div>
+
+              <div class="analysis-box">
+                <div class="analysis-label">التحليل النقدي &mdash; المصلحة: ضمانة ام عقبة؟</div>
+                <div class="analysis-text">
+                  <strong>لمإذا يشترط المشرع المصلحة؟</strong> لتجنب استعمال الجهاز القضائي ادارةً تعسفية، وصون المدعى عليه من الاستدراج الى خصومة لا طائل منها. بدون هذا الشرط يغدو القضاء آلية للمضايقة والتعطيل لا للعدالة.
+                  <br/><br/>
+                  <strong>هل يمكن ان تتحول المصلحة الى قيد؟</strong> نعم. حين يُفسَّر شرط المصلحة تفسيراً ضيقاً، قد يُحرم أصحاب الحقوق الجماعية (كالجمعيات البيئية او المستهلكين) من الوصول الى القضاء. بعض الانظمة القانونية المقارنة وسّعت مفهوم المصلحة في هذه الحالات للسماح بالدعاوى الجماعية.
+                </div>
+              </div>
+
+              <div class="debate-box">
+                <div class="debate-label">الجدل الفقهي &mdash; السؤال الأخطر</div>
+                <div class="debate-text"><strong>هل المصلحة شرط لقبول الدعوى ام شرط لاستمرارها؟</strong> هذا السؤال له أثر عملي بالغ: إذا زالت المصلحة أثناء سير الخصومة &mdash; كأن يسترد المدعي دَينه قبل صدور الحكم &mdash; فهل تنقضي الدعوى تلقائياً؟ يرى الفقه الغالب أن المصلحة يجب أن تقوم وقت رفع الدعوى وأن تستمر حتى صدور الحكم؛ فزوالها يُسقط موضوع الدعوى لانتفاء الفائدة من الفصل فيها.<br/><br/>وكذلك يُثار: هل يكفي أن تكون المصلحة <strong>محتملة</strong> لقبول الدعوى الوقائية؟ وما حدود المصلحة المعنوية؟ بعض الفقه يطالب بتوسيع نطاق المصلحة لتشمل الحقوق الجماعية والبيئية، في حين يرى آخرون ان التوسع قد يفتح باباً للتقاضي الابتزازي.</div>
+              </div>
+
+              <div class="effect-row">
+                <span class="effect-badge badge-red">الجزاء: عدم القبول شكلاً</span>
+                <span class="effect-badge badge-blue">مادية / معنوية / وقائية</span>
+                <span class="effect-badge badge-purple">جدل حول المصلحة الجماعية</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end acc -->
+      <!-- RABT BOX -->
+      <div style="background:#f0f5ff;border:1px solid #c0d0f0;border-right:5px solid var(--navy);border-radius:10px;padding:1.5rem 1.6rem;margin-top:1.5rem;">
+        <div style="font-size:0.65rem;font-weight:800;color:var(--navy);letter-spacing:0.1em;margin-bottom:0.7rem;">الفقرة الجامعة &mdash; العلاقة البنيوية بين الشروط الثلاثة</div>
+        <p style="font-size:0.86rem;color:var(--text);line-height:2;margin-bottom:0.9rem;">إن الشروط الثلاثة ليست مجرد عناصر منفصلة، بل هي <strong>منظومة مفاهيمية متكاملة</strong> تعالج ثلاثة أسئلة جوهرية متمايزة:</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.8rem;margin-bottom:1rem;">
+          <div style="background:var(--white);border:1px solid var(--border);border-top:3px solid var(--navy);border-radius:8px;padding:0.9rem;text-align:center;">
+            <div style="font-size:1.3rem;font-weight:900;color:var(--navy);font-family:Amiri,serif;">1</div>
+            <div style="font-size:0.8rem;font-weight:800;color:var(--navy);margin:0.3rem 0;">الأهلية الإجرائية</div>
+            <div style="font-size:0.71rem;color:var(--text-muted);line-height:1.6;">تتعلق بالشخص من حيث <strong>قدرته القانونية</strong> على الوقوف أمام القضاء</div>
+          </div>
+          <div style="background:var(--white);border:1px solid var(--border);border-top:3px solid var(--blue-mid);border-radius:8px;padding:0.9rem;text-align:center;">
+            <div style="font-size:1.3rem;font-weight:900;color:var(--blue-mid);font-family:Amiri,serif;">2</div>
+            <div style="font-size:0.8rem;font-weight:800;color:var(--navy);margin:0.3rem 0;">الصفة في الدعوى</div>
+            <div style="font-size:0.71rem;color:var(--text-muted);line-height:1.6;">تتعلق بعلاقته <strong>بالحق المدعى به</strong> وتجسّد مبدأ نسبية الحق</div>
+          </div>
+          <div style="background:var(--white);border:1px solid var(--border);border-top:3px solid var(--blue-light);border-radius:8px;padding:0.9rem;text-align:center;">
+            <div style="font-size:1.3rem;font-weight:900;color:var(--blue-light);font-family:Amiri,serif;">3</div>
+            <div style="font-size:0.8rem;font-weight:800;color:var(--navy);margin:0.3rem 0;">المصلحة في الدعوى</div>
+            <div style="font-size:0.71rem;color:var(--text-muted);line-height:1.6;">تتعلق بـ<strong>الغاية من الدعوى</strong> وما يُرجى تحقيقه منها فعلاً</div>
+          </div>
+        </div>
+        <p style="font-size:0.84rem;color:var(--text);line-height:2;">القاضي حين يفحص أي دعوى يطرح ثلاثة أسئلة متتالية: <strong>هل الشخص أهل؟</strong> ثم <strong>هل هذا الحق يخصه؟</strong> ثم <strong>هل له مصلحة حقيقية؟</strong> غياب الإجابة الإيجابية عن أي منها يكفي وحده لإغلاق باب القضاء. هذا البناء الثلاثي المتدرج هو ما يمنح الشروط العامة تماسكها المنطقي وقوتها الإجرائية.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MBHATH 2 -->
+  <section id="mbhath2" style="background:var(--bg);">
+    <div class="wrapper">
+      <div class="sec-label">المبحث الثاني</div>
+      <h2 class="sec-title">الشروط الخاصة بأنواع الدعاوى</h2>
+      <p class="sec-desc">شروط لا تُشترط في جميع الدعاوى، بل في فئات محددة حددها المشرع. تخلفها يُفضي الى عدم القبول في حالات، وقد يكون قابلاً للتصحيح في حالات أخرى.</p>
+      <div style="background:#f0fdff;border:1px solid #a5f3fc;border-right:4px solid #06b6d4;border-radius:8px;padding:1rem 1.2rem;margin-bottom:1.5rem;">
+        <div style="font-size:0.62rem;color:#0891b2;font-weight:800;letter-spacing:0.08em;margin-bottom:0.4rem;">المقارنة المنهجية بين المبحثين</div>
+        <p style="font-size:0.84rem;color:#0c4a6e;line-height:1.9;"><strong>الشروط العامة</strong> مرتبطة بالشخص والحق: تُجيب عن سؤال &ldquo;من يحق له التقاضي؟&rdquo; بصرف النظر عن نوع الدعوى. أما <strong>الشروط الخاصة</strong> فمرتبطة بطبيعة الدعوى نفسها: تُجيب عن سؤال &ldquo;كيف تُرفع هذه الدعوى بالذات؟&rdquo;. هذا الفرق الجوهري هو ما يُبرر التقسيم المنهجي للبحث، ويُظهر أن المشرع لا يُصنّف الشروط بحسب تفضيله بل بحسب طبيعتها الإجرائية المختلفة.</p>
+      </div>
+
+      <div class="chapter-header" style="background:var(--blue-mid);">
+        <div class="chapter-num">2</div>
+        المبحث الثاني: الشروط الخاصة لقبول الدعوى القضائية
+      </div>
+
+      <div class="acc">
+
+        <div class="acc-item">
+          <div class="acc-head" onclick="tog(this)">
+            <div class="acc-head-r">
+              <div class="acc-icon">1</div>
+              <div class="acc-titles">
+                <div class="acc-title">المطلب الاول: الإجراءات السابقة لرفع الدعوى</div>
+                <div class="acc-sub">التظلم الاداري &mdash; الوساطة &mdash; الصلح</div>
+              </div>
+            </div>
+            <div class="acc-toggle">v</div>
+          </div>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <div class="def-box">
+                <div class="def-label">المفهوم</div>
+                <div class="def-text">في بعض المنازعات التي يحددها القانون تحديداً صريحاً &mdash; لا في كل الدعاوى &mdash; يُشترط اتخاذ إجراءات تمهيدية قبل اللجوء الى القضاء، حرصاً على تخفيف العبء القضائي وتشجيع الحلول الودية.</div>
+              </div>
+              <div class="sub-pts">
+                <div class="sub-pt"><strong>التظلم الاداري المسبق:</strong> في بعض المنازعات الادارية يُشترط تقديم تظلم ولائي (للجهة مصدرة القرار) او رئاسي (للجهة الاعلى) قبل الطعن القضائي، بهدف منح الادارة فرصة مراجعة قراراتها.</div>
+                <div class="sub-pt"><strong>الوساطة والمساعي الودية:</strong> في بعض نزاعات الاسرة والعمل، يُلزم القانون باللجوء الى الوساطة او الصلح اولاً. ويُعدّ اثبات عدم جدواها شرطاً لقبول الدعوى أمام القضاء.</div>
+              </div>
+              <div class="analysis-box">
+                <div class="analysis-label">التحليل</div>
+                <div class="analysis-text">تهدف هذه الإجراءات الى تكريس العدالة البديلة وتخفيف ضغط التقاضي. لكنها في الوقت ذاته قد تُطيل امد الحصول على العدالة. المشرع الجزائري يوازن بين الكفاءة الإجرائية وحق التقاضي الفوري.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <div class="acc-head" onclick="tog(this)">
+            <div class="acc-head-r">
+              <div class="acc-icon">2</div>
+              <div class="acc-titles">
+                <div class="acc-title">المطلب الثاني: مواعيد التقادم والآجال الإجرائية</div>
+                <div class="acc-sub">التقادم المسقط &mdash; آجال الطعون</div>
+              </div>
+            </div>
+            <div class="acc-toggle">v</div>
+          </div>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <div class="def-box">
+                <div class="def-label">المفهوم</div>
+                <div class="def-text">التقادم المسقط: مرور المدة القانونية دون مطالبة بالحق يُسقط الحق في رفع الدعوى. يتفاوت الاجل بحسب طبيعة النزاع ويتعلق بالنظام العام في الغالب.</div>
+              </div>
+              <div class="sub-pts">
+                <div class="sub-pt"><strong>التقادم العام:</strong> 15 سنة في المسائل المدنية.</div>
+                <div class="sub-pt"><strong>التقادم الثلاثي:</strong> دعاوى المسؤولية التقصيرية (3 سنوات).</div>
+                <div class="sub-pt"><strong>التقادم الخمسي:</strong> المواد التجارية (5 سنوات).</div>
+                <div class="sub-pt"><strong>آجال الطعون:</strong> الاستئناف والنقض والاعتراض &mdash; مواعيد الزامية اسقاطية، تخلفها يُسقط الحق في الطعن بقوة القانون.</div>
+              </div>
+              <div class="analysis-box">
+                <div class="analysis-label">التحليل النقدي</div>
+                <div class="analysis-text">التقادم يحمي الاستقرار القانوني: لا يمكن ابقاء الحقوق مهددة الى الابد. غير ان الدقة القانونية تستوجب القول ان احكام التقادم تتباين بشكل ملحوظ بحسب طبيعة الحق، ولا يصح التعميم بمدة واحدة لجميع الدعاوى.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <div class="acc-head" onclick="tog(this)">
+            <div class="acc-head-r">
+              <div class="acc-icon">3</div>
+              <div class="acc-titles">
+                <div class="acc-title">المطلب الثالث: الشروط الخاصة بأنواع الدعاوى</div>
+                <div class="acc-sub">العقارية &mdash; الاسرة &mdash; التجارية</div>
+              </div>
+            </div>
+            <div class="acc-toggle">v</div>
+          </div>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <div class="sub-pts">
+                <div class="sub-pt"><strong>الدعاوى العينية العقارية:</strong> شهر سند الملكية لدى المحافظة العقارية + الادلاء بشهادة الملكية او مستخرج مسح الاراضي + اختصاص محكمة موقع العقار حصراً.</div>
+                <div class="sub-pt"><strong>دعاوى الاحوال الشخصية:</strong> محاولة الأصلاح اولاً أمام مكاتب الوساطة الاسرية + وثائق الحالة المدنية الكافية + اختصاص قسم الاحوال الشخصية بالمحكمة.</div>
+                <div class="sub-pt"><strong>الدعاوى التجارية:</strong> توافر الصفة التجارية + الانذار الرسمي ومنح اجل الوفاء + الوثائق التاسيسية وسجل التسجيل التجاري عند الاقتضاء.</div>
+              </div>
+              <div class="analysis-box">
+                <div class="analysis-label">التحليل</div>
+                <div class="analysis-text">هذه الشروط النوعية تعكس خصوصية كل مجال قانوني. لكن كثرتها وتشعبها قد تُشكّل عبئاً إجرائياً يُثبط بعض المتقاضين، مما يطرح تساؤلاً مشروعاً حول ضرورة تبسيط الإجراءات في اطار الأصلاح القضائي.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DIAGRAM -->
+  <section id="diagram">
+    <div class="wrapper">
+      <div class="sec-label">المخطط البياني</div>
+      <h2 class="sec-title">هيكل شروط الدعوى القضائية</h2>
+      <div class="diagram-wrap">
+        <div class="diagram-title">STRUCTURE DES CONDITIONS DE LA DEMANDE EN JUSTICE</div>
+        <div class="tree">
+          <div class="tree-root">شروط رفع الدعوى القضائية وقبولها</div>
+          <div class="tree-v"></div>
+          <div class="tree-h-row">
+            <div class="tree-branch">
+              <div class="tree-node node-blue">الشروط العامة المشتركة</div>
+              <div class="tree-leaves">
+                <div class="tree-leaf"><div class="leaf-box">الأهلية الإجرائية</div></div>
+                <div class="tree-leaf"><div class="leaf-box">الصفة في الدعوى</div></div>
+                <div class="tree-leaf"><div class="leaf-box">المصلحة القانونية</div></div>
+              </div>
+            </div>
+            <div class="tree-branch">
+              <div class="tree-node node-light">الشروط الخاصة</div>
+              <div class="tree-leaves">
+                <div class="tree-leaf"><div class="leaf-box">الإجراءات السابقة</div></div>
+                <div class="tree-leaf"><div class="leaf-box">مواعيد التقادم</div></div>
+                <div class="tree-leaf"><div class="leaf-box">شروط نوعية خاصة</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ISHKALIYA ANSWER -->
+  <div class="answer-section" id="answer">
+    <div class="wrapper">
+      <div class="sec-label">الخاتمة &mdash; الاجابة عن الإشكالية</div>
+      <h2 class="sec-title">ضمانة ام قيد؟</h2>
+      <div class="answer-card">
+        <div class="answer-head">
+          <div>
+            <div class="answer-head-text">الاجابة عن الإشكالية المركزية</div>
+            <div class="answer-head-sub">هل شروط قبول الدعوى ضمانة لحسن سير العدالة ام قيد على حق التقاضي؟</div>
+          </div>
+        </div>
+        <div class="answer-body">
+          <p class="answer-para">
+            بعد استعراض شروط قبول الدعوى القضائية، يتضح ان الاجابة عن الإشكالية المطروحة ليست ثنائية مطلقة بين الضمانة والقيد، بل هي علاقة <strong>جدلية توازنية</strong> يحكمها السياق التشريعي والقضائي.
+          </p>
+          <p class="answer-para">
+            من حيث هي <strong>ضمانة</strong>: تصون هذه الشروط الجهاز القضائي من الدعاوى الكيدية والعبثية، وتحمي المدعى عليه من الاستدراج الى خصومة لا سند لها، وتُرسي مبدأ التوازن بين طرفي النزاع. فمن لا مصلحة له ولا صفة لا ينبغي ان يحرك ماكنة القضاء.
+          </p>
+          <p class="answer-para">
+            من حيث هي <strong>قيد محتمل</strong>: حين تُفسَّر هذه الشروط تفسيراً ضيقاً ومتشدداً، قد تتحول الى عوائق تحول دون وصول أصحاب الحقوق الى القضاء. لا سيما في الدعاوى الجماعية ودعاوى حماية المصالح الجماعية كالبيئة والمستهلك، حيث يصعب أحياناً احراز شرط الصفة الشخصية او المصلحة الفردية المباشرة.
+          </p>
+          <div class="answer-conclusion">
+            <strong>الموقف التحليلي &mdash; بناء متدرج:</strong><br/><br/><strong>أولاً &mdash; الأصل أنها ضمانة:</strong> في وضعها الطبيعي تحمي هذه الشروط الجهاز القضائي وتصون حقوق الأطراف وتُرسي التوازن الإجرائي. من لا مصلحة له ولا صفة لا ينبغي أن يُحرّك ماكنة القضاء.<br/><br/><strong>ثانياً &mdash; تتحول الى قيد عند سوء التطبيق:</strong> حين تُفسَّر تفسيراً ضيقاً متشدداً قد تُحرم أصحاب الحقوق الجماعية من الوصول الى القضاء. الشرط نفسه لم يتغير لكن طريقة تطبيقه هي التي تُحدد طبيعته.<br/><br/><strong>ثالثاً &mdash; الحل ليس في الإلغاء بل في التفسير المرن:</strong> شروط قبول الدعوى هي في جوهرها ضمانات مشروعة، لكن تطبيقها يستوجب توازناً دقيقاً: صرامة كافية لدرء التقاضي التعسفي، ومرونة كافية لا تُغلق باب العدالة في وجه أصحاب الحقوق. والتطور التشريعي المقارن يسير نحو توسيع نطاق الصفة والمصلحة في المجالات الجماعية، مع ابقاء الصرامة في المنازعات الفردية. وهذا هو الأفق الذي ينبغي ان يسير نحوه المشرع الجزائري.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOURCES -->
+  <section id="sources">
+    <div class="wrapper">
+      <div class="sec-label">المراجع</div>
+      <h2 class="sec-title">قائمة المراجع المعتمدة</h2>
+      <div class="src-grid">
+        <div class="src-item"><span class="src-n">01</span> محمد حسنين، قانون الإجراءات المدنية في ضوء الفقه والقضاء، ديوان المطبوعات الجامعية، الجزائر.</div>
+        <div class="src-item"><span class="src-n">02</span> بربارة عبد الرحمان، شرح قانون الإجراءات المدنية والادارية الجزائري، منشورات بغدادي.</div>
+        <div class="src-item"><span class="src-n">03</span> احمد ابو الوفا، المرافعات المدنية والتجارية، دار الجامعة الجديدة، الاسكندرية.</div>
+        <div class="src-item"><span class="src-n">04</span> نبيل اسماعيل عمر، اصول المرافعات المدنية والتجارية، دار الجامعة الجديدة للنشر.</div>
+        <div class="src-item"><span class="src-n">05</span> Serge Guinchard et al., Droit processuel: Droits fondamentaux du proces, Dalloz, Paris.</div>
+        <div class="src-item"><span class="src-n">06</span> Roger Perrot, Institutions judiciaires, Montchrestien, Paris.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" style="background:var(--bg);">
+    <div class="wrapper">
+      <div class="sec-label">الفريق البحثي</div>
+      <h2 class="sec-title">اعضاء الفريق</h2>
+      <p class="sec-desc">أربعة طلبة من كلية الحقوق انجزوا هذا البحث معاً.</p>
+      <div class="team-grid">
+        <div class="tcard main">
+          <div class="tavatar" style="background:linear-gradient(135deg,#06b6d4,#22d3ee);color:#fff;font-weight:900;box-shadow:0 4px 18px rgba(6,182,212,0.4);">DR</div>
+          <div class="tname">Diabi Raouf</div>
+          <div class="trole"> &mdash; كلية الحقوق</div>
+          <div class="designer-pill">* مصمم الموقع</div>
+        </div>
+        <div class="tcard">
+          <div class="tavatar">AB</div>
+          <div class="tname">Adem Bahlouli</div>
+          <div class="trole"> &mdash; كلية الحقوق</div>
+        </div>
+        <div class="tcard">
+          <div class="tavatar">MM</div>
+          <div class="tname">Mehdi Mensouri</div>
+          <div class="trole"> &mdash; كلية الحقوق</div>
+        </div>
+        <div class="tcard">
+          <div class="tavatar">BA</div>
+          <div class="tname">Boudour Abdelkahar</div>
+          <div class="trole"> &mdash; كلية الحقوق</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-main">
+      <div>
+        <div class="footer-logo">البحث القانوني</div>
+        <p class="footer-desc">بحث اكاديمي في مادة التنظيم القضائي حول شروط رفع الدعوى القضائية وقبولها &mdash; كلية الحقوق &mdash; الجزائر &mdash; 2025/2026.</p>
+      </div>
+      <div>
+        <div class="footer-col-h">اقسام الموقع</div>
+        <div class="footer-links">
+          <a href="#intro">المقدمة</a>
+          <a href="#plan">خطة البحث</a>
+          <a href="#mbhath1">المبحث الاول</a>
+          <a href="#mbhath2">المبحث الثاني</a>
+          <a href="#answer">الخاتمة</a>
+          <a href="#team">الفريق</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-h">المصمم</div>
+        <div class="footer-links">
+          <a href="#">Diabi Raouf</a>
+          <a href="#">كلية الحقوق &mdash; الجزائر</a>
+          <a href="#">2026</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>جميع الحقوق محفوظة &mdash; كلية الحقوق، الجزائر 2026</span>
+      <span>تصميم وتطوير: <strong>Diabi Raouf</strong></span>
+    </div>
+  </footer>
+
+
+  <!-- MOBILE MENU -->
+  <div id="mobile-menu">
+    <a href="#intro" onclick="document.getElementById('mobile-menu').classList.remove('open')">مقدمة</a>
+    <a href="#plan" onclick="document.getElementById('mobile-menu').classList.remove('open')">خطة البحث</a>
+    <a href="#mbhath1" onclick="document.getElementById('mobile-menu').classList.remove('open')">المبحث الأول</a>
+    <a href="#mbhath2" onclick="document.getElementById('mobile-menu').classList.remove('open')">المبحث الثاني</a>
+    <a href="#answer" onclick="document.getElementById('mobile-menu').classList.remove('open')">الخاتمة</a>
+    <a href="#team" onclick="document.getElementById('mobile-menu').classList.remove('open')">الفريق</a>
+  </div>
+
+</div><!-- end #site -->
+
+<script>
+/* ===== GATE QUIZ ===== */
+const legalQs = [
+  { q:"ما هو المبدا الفقهي المرتبط بشرط المصلحة في الدعوى القضائية؟", opts:["لا عقد بلا ايجاب","لا دعوى بلا مصلحة","لا عقوبة بلا نص","الأصل البراءة"], a:"لا دعوى بلا مصلحة", type:"بحث" },
+  { q:"الى كم نوع تنقسم الأهلية الإجرائية؟", opts:["نوع واحد","نوعان","ثلاثة انواع","أربعة انواع"], a:"نوعان", type:"بحث" },
+  { q:"ما هو الجزاء القانوني على انعدام الصفة في الدعوى؟", opts:["غرامة مالية","سجن المدعي","عدم قبول الدعوى شكلا","احالة الى محكمة اخرى"], a:"عدم قبول الدعوى شكلا", type:"بحث" },
+  { q:"كم تبلغ مدة التقادم العام في المسائل المدنية بالجزائر؟", opts:["5 سنوات","10 سنوات","15 سنة","20 سنة"], a:"15 سنة", type:"بحث" },
+  { q:"ما الشرط المسبق المطلوب في بعض المنازعات الادارية قبل رفع الدعوى؟", opts:["دفع الرسوم","التظلم الاداري المسبق","توكيل محامٍ","شهادة طبية"], a:"التظلم الاداري المسبق", type:"بحث" },
+];
+
+const easyQs = [
+  { q:"كم عدد ولايات الجزائر حالياً؟", opts:["48","58","69","78"], a:"69", type:"جغرافيا" },
+  { q:"ما هي عاصمة الجزائر؟", opts:["وهران","قسنطينة","الجزائر","سطيف"], a:"الجزائر", type:"جغرافيا" },
+  { q:"ما رقم ولاية الجزائر العاصمة؟", opts:["01","02","16","21"], a:"16", type:"جغرافيا" },
+  { q:"في اي سنة استقلت الجزائر؟", opts:["1958","1960","1962","1965"], a:"1962", type:"تاريخ" },
+  { q:"ما اللغة الرسمية في الجزائر؟", opts:["الفرنسية","الامازيغية","العربية","الامازيغية والعربية"], a:"العربية", type:"عام" },
+  { q:"اي بحر يجاور الجزائر من الشمال؟", opts:["الاطلسي","الهندي","المتوسط","الاحمر"], a:"المتوسط", type:"جغرافيا" },
+];
+
+let qi = 0, wrongs = 0, useLegal = true, queue = [...legalQs];
+
+function renderQ() {
+  const q = queue[qi % queue.length];
+  const txt = document.getElementById('q-text');
+  txt.classList.add('fade');
+  setTimeout(() => {
+    document.getElementById('q-badge').textContent = 'سؤال ' + q.type;
+    document.getElementById('q-counter').textContent = 'السؤال ' + (qi + 1);
+    txt.textContent = q.q;
+    txt.classList.remove('fade');
+    const grid = document.getElementById('opts-grid');
+    grid.innerHTML = '';
+    q.opts.forEach(o => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = o;
+      b.onclick = () => answer(o, q.a, b);
+      grid.appendChild(b);
+    });
+    document.getElementById('err-msg').classList.add('hide');
+  }, 220);
+}
+
+function answer(val, correct, btn) {
+  document.querySelectorAll('.opt').forEach(b => b.disabled = true);
+  if (val === correct) {
+    btn.classList.add('correct');
+    document.getElementById('prog-bar').style.width = '100%';
+    setTimeout(() => {
+      document.getElementById('gate').classList.add('gone');
+      document.getElementById('site').classList.add('show');
+    }, 650);
+  } else {
+    wrongs++;
+    btn.classList.add('wrong');
+    const err = document.getElementById('err-msg');
+    err.textContent = 'المعلومة خاطئة! الاجابة الصحيحة: ' + correct;
+    err.classList.remove('hide');
+    document.getElementById('prog-bar').style.width = Math.min(wrongs * 14, 85) + '%';
+    if (wrongs >= 2 && useLegal) {
+      useLegal = false;
+      queue = [...easyQs];
+      qi = 0;
+      err.textContent += ' — سننتقل الى أسئلة اخرى';
+    } else {
+      qi++;
+    }
+    setTimeout(renderQ, 1900);
+  }
+}
+
+renderQ();
+
+/* ===== ACCORDION ===== */
+function tog(head) {
+  const item = head.parentElement;
+  const wasOpen = item.classList.contains('open');
+  item.classList.toggle('open', !wasOpen);
+}
+
+/* ===== HERO SPIRAL CANVAS ===== */
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, t = 0;
+  
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Spiral lines config
+  const spirals = [
+    { cx: 0.75, cy: 0.3, r: 0.32, speed: 0.004, arms: 3, color: 'rgba(96,165,250,' },
+    { cx: 0.15, cy: 0.7, r: 0.22, speed: 0.006, arms: 2, color: 'rgba(34,211,238,' },
+    { cx: 0.85, cy: 0.75, r: 0.18, speed: 0.003, arms: 4, color: 'rgba(96,165,250,' },
+  ];
+
+  function drawSpiral(cx, cy, maxR, offset, arms, color) {
+    for (let arm = 0; arm < arms; arm++) {
+      const armOffset = (arm / arms) * Math.PI * 2;
+      ctx.beginPath();
+      let first = true;
+      for (let i = 0; i <= 360; i++) {
+        const angle = (i / 60) * Math.PI + offset + armOffset;
+        const r = (i / 360) * maxR;
+        const x = cx + Math.cos(angle) * r;
+        const y = cy + Math.sin(angle) * r;
+        if (first) { ctx.moveTo(x, y); first = false; }
+        else ctx.lineTo(x, y);
+      }
+      const alpha = 0.12 + 0.06 * Math.sin(t * 2 + arm);
+      ctx.strokeStyle = color + alpha + ')';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, W, H);
+    t += 0.008;
+    spirals.forEach(s => {
+      drawSpiral(
+        s.cx * W, s.cy * H,
+        s.r * Math.min(W, H),
+        t * s.speed / 0.008 * s.speed * 250 + t,
+        s.arms, s.color
+      );
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+/* ===== SMOOTH SCROLL ===== */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const el = document.querySelector(a.getAttribute('href'));
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
