@@ -558,9 +558,18 @@ section + section { border-top: 1px solid var(--border); }
   transition: transform 0.3s;
   flex-shrink: 0;
 }
-.acc-item.open .acc-toggle { transform: rotate(180deg); }
-.acc-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
-.acc-item.open .acc-body { max-height: 900px; }
+.acc-toggle.rotated { transform: rotate(180deg); color: var(--blue-mid); border-color: var(--blue-mid); }
+.acc-body { 
+  display: none; 
+}
+.acc-item.open .acc-body { 
+  display: block;
+  animation: fadeIn 0.25s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 .acc-inner {
   padding: 0 1.3rem 1.4rem;
   border-top: 1px solid var(--bg2);
@@ -882,7 +891,7 @@ footer { background: var(--navy); color: rgba(255,255,255,0.65); }
   <section id="intro">
     <div class="wrapper">
       <div class="sec-label">مقدمة البحث</div>
-      <h2 class="sec-title">لمإذا هذا الموضوع؟</h2>
+      <h2 class="sec-title">لماذا هذا الموضوع؟</h2>
       <p class="sec-desc">تأطير الإشكالية وبيان أهمية الموضوع ومنهج معالجته.</p>
       <div class="intro-grid">
         <div class="icard">
@@ -903,7 +912,7 @@ footer { background: var(--navy); color: rgba(255,255,255,0.65); }
         <div class="icard">
           <div class="icard-num">04</div>
           <div class="icard-title">الشروط الخاصة</div>
-          <div class="icard-body">تقتصر على أنواع بعينها من الدعاوى: الإجراءات السابقة للرفع، مواعيد التقادم، والشروط النوعية للدعاوى العقارية والتجارية وقضايا الاسرة.</div>
+          <div class="icard-body">تقتصر على أنواع بعينها من الدعاوى: الإجراءات السابقة للرفع، مواعيد التقادم، والشروط النوعية للدعاوى العقارية والتجارية وقضايا الأسرة.</div>
         </div>
       </div>
     </div>
@@ -984,7 +993,7 @@ footer { background: var(--navy); color: rgba(255,255,255,0.65); }
                 <div class="acc-sub">أهلية التقاضي &mdash; أهلية الخصومة</div>
               </div>
             </div>
-            <div class="acc-toggle">v</div>
+            <div class="acc-toggle">&#9660;</div>
           </div>
           <div class="acc-body">
             <div class="acc-inner">
@@ -1000,7 +1009,7 @@ footer { background: var(--navy); color: rgba(255,255,255,0.65); }
               </div>
 
               <div class="analysis-box">
-                <div class="analysis-label">التحليل النقدي &mdash; لمإذا وُضع هذا الشرط؟</div>
+                <div class="analysis-label">التحليل النقدي &mdash; لماذا وُضع هذا الشرط؟</div>
                 <div class="analysis-text">
                   وُضع شرط الأهلية لحماية الأطراف انفسهم: فمن لا يدرك أبعاد الخصومة القانونية لا ينبغي ان يتحمل وحده عبء تبعاتها. غير ان هذا الشرط يطرح تساؤلاً جوهرياً: هل هو شرط <strong>قبول الدعوى</strong> ام شرط <strong>صحة الإجراء</strong>؟
                   <br/><br/>
@@ -1032,7 +1041,7 @@ footer { background: var(--navy); color: rgba(255,255,255,0.65); }
                 <div class="acc-sub">الارتباط المباشر بالحق المدّعى به</div>
               </div>
             </div>
-            <div class="acc-toggle">v</div>
+            <div class="acc-toggle">&#9660;</div>
           </div>
           <div class="acc-body">
             <div class="acc-inner">
@@ -1081,7 +1090,7 @@ footer { background: var(--navy); color: rgba(255,255,255,0.65); }
                 <div class="acc-sub">لا دعوى بلا مصلحة</div>
               </div>
             </div>
-            <div class="acc-toggle">v</div>
+            <div class="acc-toggle">&#9660;</div>
           </div>
           <div class="acc-body">
             <div class="acc-inner">
@@ -1106,7 +1115,7 @@ footer { background: var(--navy); color: rgba(255,255,255,0.65); }
               <div class="analysis-box">
                 <div class="analysis-label">التحليل النقدي &mdash; المصلحة: ضمانة ام عقبة؟</div>
                 <div class="analysis-text">
-                  <strong>لمإذا يشترط المشرع المصلحة؟</strong> لتجنب استعمال الجهاز القضائي ادارةً تعسفية، وصون المدعى عليه من الاستدراج الى خصومة لا طائل منها. بدون هذا الشرط يغدو القضاء آلية للمضايقة والتعطيل لا للعدالة.
+                  <strong>لماذا يشترط المشرع المصلحة؟</strong> لتجنب استعمال الجهاز القضائي ادارةً تعسفية، وصون المدعى عليه من الاستدراج الى خصومة لا طائل منها. بدون هذا الشرط يغدو القضاء آلية للمضايقة والتعطيل لا للعدالة.
                   <br/><br/>
                   <strong>هل يمكن ان تتحول المصلحة الى قيد؟</strong> نعم. حين يُفسَّر شرط المصلحة تفسيراً ضيقاً، قد يُحرم أصحاب الحقوق الجماعية (كالجمعيات البيئية او المستهلكين) من الوصول الى القضاء. بعض الانظمة القانونية المقارنة وسّعت مفهوم المصلحة في هذه الحالات للسماح بالدعاوى الجماعية.
                 </div>
@@ -1180,7 +1189,7 @@ footer { background: var(--navy); color: rgba(255,255,255,0.65); }
                 <div class="acc-sub">التظلم الاداري &mdash; الوساطة &mdash; الصلح</div>
               </div>
             </div>
-            <div class="acc-toggle">v</div>
+            <div class="acc-toggle">&#9660;</div>
           </div>
           <div class="acc-body">
             <div class="acc-inner">
@@ -1190,7 +1199,7 @@ footer { background: var(--navy); color: rgba(255,255,255,0.65); }
               </div>
               <div class="sub-pts">
                 <div class="sub-pt"><strong>التظلم الاداري المسبق:</strong> في بعض المنازعات الادارية يُشترط تقديم تظلم ولائي (للجهة مصدرة القرار) او رئاسي (للجهة الاعلى) قبل الطعن القضائي، بهدف منح الادارة فرصة مراجعة قراراتها.</div>
-                <div class="sub-pt"><strong>الوساطة والمساعي الودية:</strong> في بعض نزاعات الاسرة والعمل، يُلزم القانون باللجوء الى الوساطة او الصلح اولاً. ويُعدّ اثبات عدم جدواها شرطاً لقبول الدعوى أمام القضاء.</div>
+                <div class="sub-pt"><strong>الوساطة والمساعي الودية:</strong> في بعض نزاعات الأسرة والعمل، يُلزم القانون باللجوء الى الوساطة او الصلح اولاً. ويُعدّ اثبات عدم جدواها شرطاً لقبول الدعوى أمام القضاء.</div>
               </div>
               <div class="analysis-box">
                 <div class="analysis-label">التحليل</div>
@@ -1209,7 +1218,7 @@ footer { background: var(--navy); color: rgba(255,255,255,0.65); }
                 <div class="acc-sub">التقادم المسقط &mdash; آجال الطعون</div>
               </div>
             </div>
-            <div class="acc-toggle">v</div>
+            <div class="acc-toggle">&#9660;</div>
           </div>
           <div class="acc-body">
             <div class="acc-inner">
@@ -1240,18 +1249,18 @@ footer { background: var(--navy); color: rgba(255,255,255,0.65); }
                 <div class="acc-sub">العقارية &mdash; الاسرة &mdash; التجارية</div>
               </div>
             </div>
-            <div class="acc-toggle">v</div>
+            <div class="acc-toggle">&#9660;</div>
           </div>
           <div class="acc-body">
             <div class="acc-inner">
               <div class="sub-pts">
                 <div class="sub-pt"><strong>الدعاوى العينية العقارية:</strong> شهر سند الملكية لدى المحافظة العقارية + الادلاء بشهادة الملكية او مستخرج مسح الاراضي + اختصاص محكمة موقع العقار حصراً.</div>
-                <div class="sub-pt"><strong>دعاوى الاحوال الشخصية:</strong> محاولة الأصلاح اولاً أمام مكاتب الوساطة الاسرية + وثائق الحالة المدنية الكافية + اختصاص قسم الاحوال الشخصية بالمحكمة.</div>
+                <div class="sub-pt"><strong>دعاوى الأحوال الشخصية:</strong> محاولة الإصلاح اولاً أمام مكاتب الوساطة الأسرية + وثائق الحالة المدنية الكافية + اختصاص قسم الأحوال الشخصية بالمحكمة.</div>
                 <div class="sub-pt"><strong>الدعاوى التجارية:</strong> توافر الصفة التجارية + الانذار الرسمي ومنح اجل الوفاء + الوثائق التاسيسية وسجل التسجيل التجاري عند الاقتضاء.</div>
               </div>
               <div class="analysis-box">
                 <div class="analysis-label">التحليل</div>
-                <div class="analysis-text">هذه الشروط النوعية تعكس خصوصية كل مجال قانوني. لكن كثرتها وتشعبها قد تُشكّل عبئاً إجرائياً يُثبط بعض المتقاضين، مما يطرح تساؤلاً مشروعاً حول ضرورة تبسيط الإجراءات في اطار الأصلاح القضائي.</div>
+                <div class="analysis-text">هذه الشروط النوعية تعكس خصوصية كل مجال قانوني. لكن كثرتها وتشعبها قد تُشكّل عبئاً إجرائياً يُثبط بعض المتقاضين، مما يطرح تساؤلاً مشروعاً حول ضرورة تبسيط الإجراءات في اطار الإصلاح القضائي.</div>
               </div>
             </div>
           </div>
@@ -1377,7 +1386,7 @@ footer { background: var(--navy); color: rgba(255,255,255,0.65); }
     <div class="footer-main">
       <div>
         <div class="footer-logo">البحث القانوني</div>
-        <p class="footer-desc">بحث اكاديمي في مادة التنظيم القضائي حول شروط رفع الدعوى القضائية وقبولها &mdash; كلية الحقوق &mdash; الجزائر &mdash; 2025/2026.</p>
+        <p class="footer-desc">بحث اكاديمي في مادة تنظيم قضائي حول شروط رفع الدعوى القضائية وقبولها &mdash; كلية الحقوق &mdash; الجزائر &mdash; 2025/2026.</p>
       </div>
       <div>
         <div class="footer-col-h">اقسام الموقع</div>
@@ -1491,11 +1500,42 @@ function answer(val, correct, btn) {
 
 renderQ();
 
+// Ensure all accordion bodies are hidden on load
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.acc-body').forEach(function(b) {
+    b.style.display = 'none';
+  });
+});
+
 /* ===== ACCORDION ===== */
 function tog(head) {
-  const item = head.parentElement;
-  const wasOpen = item.classList.contains('open');
-  item.classList.toggle('open', !wasOpen);
+  var item = head.parentElement;
+  var body = item.querySelector('.acc-body');
+  var arrow = head.querySelector('.acc-toggle');
+  var isOpen = item.classList.contains('open');
+
+  // Save current scroll position before ANY change
+  var scrollY = window.scrollY;
+
+  if (isOpen) {
+    // CLOSING: freeze scroll while height changes
+    item.classList.remove('open');
+    body.style.display = 'none';
+    arrow.classList.remove('rotated');
+    // Restore exact scroll position after DOM reflow
+    requestAnimationFrame(function() {
+      window.scrollTo(0, scrollY);
+    });
+  } else {
+    // OPENING: no height change above current position, safe to just open
+    item.classList.add('open');
+    body.style.display = 'block';
+    arrow.classList.add('rotated');
+    // Still restore scroll to prevent any micro-jump
+    requestAnimationFrame(function() {
+      window.scrollTo(0, scrollY);
+    });
+  }
 }
 
 /* ===== HERO SPIRAL CANVAS ===== */
